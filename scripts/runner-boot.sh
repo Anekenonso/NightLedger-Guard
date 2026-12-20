@@ -10,13 +10,13 @@ fi
 cat > "$HOME/.tirion/config/user-settings.toml" <<'TOML'
 [provider_profiles.groq]
 service = "groq"
-default_build_base_model = "llama-3.3-70b-versatile"
-default_utility_base_model = "llama-3.3-70b-versatile"
+default_build_base_model = "meta-llama/llama-3.3-70b-versatile"
+default_utility_base_model = "meta-llama/llama-3.3-70b-versatile"
 [roles]
-build = "profile:groq/llama-3.3-70b-versatile"
-utility = "profile:groq/llama-3.3-70b-versatile"
+build = "profile:groq/meta-llama/llama-3.3-70b-versatile"
+utility = "profile:groq/meta-llama/llama-3.3-70b-versatile"
 TOML
 export TIRION_BIN=/tmp/tirion-bin/tirion
 printf %s "$GROQ_API_KEY" | /tmp/tirion-bin/tirion auth set groq >/dev/null 2>&1 || true
-export OMEGA_BACKEND=groq OMEGA_MODEL=llama-3.3-70b-versatile
+export OMEGA_BACKEND=groq OMEGA_MODEL=meta-llama/llama-3.3-70b-versatile
 exec node src/runner/main.js
