@@ -27,9 +27,10 @@ with the code repository. The second failure came after PR #4 was merged to
 analysis. At that point the public API showed quality gate status `NONE`
 and zero completed analyses.
 
-The cause is not confirmed. This repository uses SHA-256 object format,
-which is one hypothesis for why the automatic scanner cannot read it, but
-that has not been proven and is not stated here as fact.
+The cause is now confirmed for CI scans (see below): this repository
+uses the SHA-256 Git object format, and the scanner's JGit library
+assumes SHA-1 object IDs. Whether that also caused the Automatic
+Analysis failures is not proven, but it is consistent with them.
 
 ## CI-based scan route
 
@@ -66,3 +67,18 @@ No coverage number is hand-written anywhere.
    https://sonarcloud.io/account/access-tokens and added to GitHub as
    the Actions repository secret `SONAR_TOKEN`. The token value is in
    neither this repository nor chat.
+
+## SHA-256 repository workaround
+
+After PR #5 merged on 2026-12-20, the pull-request scan had passed the
+quality gate (coverage 84.5%, all ratings A), but the main-branch scan
+failed in the scanner's Git step: JGit `DirCache` threw
+`CorruptObjectException: name contains byte 0x00` while reading the Git
+index, exit code 3, and no main-branch analysis landed. This matches a
+known SonarSource issue with SHA-256 repositories (JGit uses 20-byte
+object IDs; SHA-256 support is an open issue), reported on the Sonar
+Community forum on 2026-12-15. SonarSource's stated workaround is to
+disable SCM data collection. `sonar-project.properties` therefore sets
+`sonar.scm.disabled=true` and `sonar.scm.exclusions.disabled=true`.
+This loses blame/author metadata only; sources, tests, coverage and the
+quality gate are unchanged and not weakened.
