@@ -18,3 +18,12 @@ Milestones are committed separately so progress can be tracked and rolled back s
 - Checks run before commit: JSON validity for `package.json` and `tsconfig.json`; secret-pattern scan over scaffold files; file list review.
 - Unverified: Tirion installation/model connection, Omega installation/resume, Stripe test webhook, SonarQube/Vortex availability, Northflank signup/deployment. No account setup has been done in this milestone.
 - Next milestone: install/prove Tirion and Omega once Austin confirms model access, then build the payments ledger in its own commit.
+
+## Milestone 2 — Tirion and Omega installed, keyless proof
+
+- Tirion CLI `0.5.0.983` installed from the official SonarSource release; release signature verified by the installer. `tirion doctor` ran: configuration, Git and sandbox checks pass; provider is not configured yet, which is the next human gate.
+- Omega pinned exactly: `@future-agi/omega@1.8.1` and `@future-agi/omega-core@1.8.1`. No mid-run upgrades.
+- `omega doctor --json`: ok, 10 checks pass, 2 warnings (no model connected yet; local shell sandbox limitation on this machine).
+- Keyless Omega echo turn succeeded offline: input `hello nightledger`, output `Echo: hello nightledger`, with run and trace ids returned.
+- Unverified: real-model Tirion headless JSON turn, real-model Omega agent, Vortex/SonarQube, Stripe webhook, Northflank deployment.
+- Next human gate: Austin confirms which model provider/subscription to connect, with a hard spend cap. Keys never go in chat or in this repository.
