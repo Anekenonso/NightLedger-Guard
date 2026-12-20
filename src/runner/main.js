@@ -20,6 +20,7 @@ async function boot() {
     const saved = await restoreState(db).catch(() => null);
     if (saved) { writeFileSync(checkpointPath, JSON.stringify(saved.checkpoint)); writeFileSync(logPath, saved.log); cycle = saved.checkpoint.cycles || 0; }
   }
+  if (existsSync(checkpointPath)) cycle = loadCheckpoint(checkpointPath).cycles || cycle;
   await tick();
 }
 async function tick() {
