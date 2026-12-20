@@ -2,7 +2,7 @@
 export HOME=${HOME:-/tmp}
 mkdir -p "$HOME/.tirion/config" /tmp/tirion-bin
 if [ ! -x /tmp/tirion-bin/tirion ]; then
-  curl -fsSL https://raw.githubusercontent.com/tirioncode/tirion/main/install.sh | TIRION_INSTALL_DIR=/tmp/tirion-bin sh || true
+  curl -fsSL https://raw.githubusercontent.com/tirioncode/tirion/main/install.sh | TIRION_INSTALL_DIR=/tmp/tirion-bin sh -s -- --no-app --no-shell-update || true
 fi
 cat > "$HOME/.tirion/config/user-settings.toml" <<'TOML'
 [provider_profiles.groq]
