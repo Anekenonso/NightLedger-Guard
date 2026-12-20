@@ -1,8 +1,8 @@
 // PostgreSQL mirror for runner state. Local files stay the working copy;
 // every cycle is mirrored so a container restart restores, never resets.
-import pg from 'pg';
 export async function openDb(url) {
   if (!url) return null;
+  const { default: pg } = await import('pg');
   const client = new pg.Client({ connectionString: url, ssl: { rejectUnauthorized: false } });
   await client.connect();
   await client.query('CREATE TABLE IF NOT EXISTS run_state (id text PRIMARY KEY, checkpoint jsonb NOT NULL, log text NOT NULL, updated_at timestamptz NOT NULL DEFAULT now())');
