@@ -4,6 +4,7 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { openDb, restoreState, mirrorState } from './db.js';
 import { loadCheckpoint } from './runner.js';
 import { runCycle, morningReport } from './runner.js';
+import { stripeProof } from '../replay/stripe-proof.js';
 
 const checkpointPath = process.env.CHECKPOINT_PATH || '/data/checkpoint.json';
 const logPath = process.env.LOG_PATH || '/data/run-log.jsonl';
@@ -21,7 +22,8 @@ async function boot() {
 }
 async function tick() {
   cycle += 1;
-  const result = runCycle({ checkpointPath, logPath, cycleId: `cycle-${cycle}` });
+  const stripe = await stripeProof(process.env.STRIPE_SECRET_KEY, `cycle-${cycle}`);
+  const result = runCycle({ checkpointPath, logPath, cycleId: `cycle-${cycle}`, stripe });
   if (db && !result.skipped) await mirrorState(db, loadCheckpoint(checkpointPath), existsSync(logPath) ? readFileSync(logPath, 'utf8') : '').catch(() => {});
   if (cycle >= maxCycles) {
     const report = morningReport({ checkpointPath, logPath });

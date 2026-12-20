@@ -16,7 +16,7 @@ export function saveCheckpoint(path, state) {
 
 // One cycle = every scenario once. Already-processed cycle ids are
 // skipped, so a crash + restart never double-applies a cycle.
-export function runCycle({ checkpointPath, logPath, cycleId, budgetCap = 20, modelStep = null, now = () => new Date().toISOString() }) {
+export function runCycle({ checkpointPath, logPath, cycleId, budgetCap = 20, modelStep = null, stripe = null, now = () => new Date().toISOString() }) {
   const state = loadCheckpoint(checkpointPath);
   if (state.processed.includes(cycleId)) {
     return { skipped: true, cycleId, reason: 'already processed; resume is a no-op' };
@@ -25,7 +25,7 @@ export function runCycle({ checkpointPath, logPath, cycleId, budgetCap = 20, mod
   const summary = summarise(results);
   mkdirSync(dirname(logPath), { recursive: true });
   for (const r of results) for (const line of r.log) {
-    appendFileSync(logPath, JSON.stringify({ cycleId, ...line }) + '\n');
+    appendFileSync(logPath, JSON.stringify({ cycleId, ...(stripe || {}), ...line }) + '\n');
     if (line.verdict === 'flagged') {
       state.approvalQueue.push({ cycleId, scenario: line.scenario, name: line.name, rule: line.rule, ts: line.ts, status: 'awaiting_morning_approval' });
     }
