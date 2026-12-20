@@ -1,5 +1,6 @@
 // Runner entrypoint for Northflank Service 2.
 // Loops replay cycles with checkpointing; interval and cycle cap via env.
+import { writeFileSync } from 'node:fs';
 import { runCycle, morningReport } from './runner.js';
 
 const checkpointPath = process.env.CHECKPOINT_PATH || '/data/checkpoint.json';
@@ -10,10 +11,10 @@ let cycle = 0;
 function tick() {
   cycle += 1;
   const result = runCycle({ checkpointPath, logPath, cycleId: `cycle-${cycle}` });
-  console.log(`cycle ${cycle} done skipped=${result.skipped} events=${result.summary?.events ?? 0}`);
+  void result;
   if (cycle >= maxCycles) {
     const report = morningReport({ checkpointPath, logPath });
-    console.log(`morning report cycles=${report.cycles} events=${report.events} queued=${report.approvalQueue.length}`);
+    writeFileSync(process.env.REPORT_PATH || '/data/morning-report.json', JSON.stringify(report, null, 2));
     return;
   }
   setTimeout(tick, intervalMs);
