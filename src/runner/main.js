@@ -17,7 +17,7 @@ async function boot() {
     const saved = await restoreState(db).catch(() => null);
     if (saved) { writeFileSync(checkpointPath, JSON.stringify(saved.checkpoint)); writeFileSync(logPath, saved.log); cycle = saved.checkpoint.cycles || 0; }
   }
-  tick();
+  await tick();
 }
 async function tick() {
   cycle += 1;
@@ -28,6 +28,6 @@ async function tick() {
     writeFileSync(process.env.REPORT_PATH || '/data/morning-report.json', JSON.stringify(report, null, 2));
     return;
   }
-  setTimeout(tick, intervalMs);
+  setTimeout(() => { void tick(); }, intervalMs);
 }
-boot();
+void boot();
