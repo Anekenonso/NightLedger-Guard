@@ -17,6 +17,7 @@
   "version": "0.1.0",
   "dependencies": {
     "@future-agi/omega": "1.8.1",
-    "@future-agi/omega-core": "1.8.1"
+    "@future-agi/omega-core": "1.8.1",
+    "pg": "8.16.3"
   }
 }
