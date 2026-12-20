@@ -17,7 +17,7 @@ let db = null;
 async function boot() {
   db = await openDb(process.env.DATABASE_URL).catch(() => null);
   if (db && !existsSync(checkpointPath)) {
-    const saved = await restoreState(db).catch(() => null);
+    const saved = await restoreState(db, process.env.DB_STATE_ID || 'nightledger').catch(() => null);
     if (saved) { writeFileSync(checkpointPath, JSON.stringify(saved.checkpoint)); writeFileSync(logPath, saved.log); cycle = saved.checkpoint.cycles || 0; }
   }
   if (existsSync(checkpointPath)) cycle = loadCheckpoint(checkpointPath).cycles || cycle;
@@ -29,7 +29,7 @@ async function tick() {
   const stripe = await stripeProof(process.env.STRIPE_SECRET_KEY, `cycle-${cycle}`);
   const omega = cycle % 6 === 1 ? await omegaStep({ cycle }) : { omegaStatus: 'skipped (budget: every 6th cycle)' };
   const result = runCycle({ checkpointPath, logPath, cycleId: `cycle-${cycle}`, stripe: { ...stripe, ...omega, ...tirion } });
-  if (db && !result.skipped) await mirrorState(db, loadCheckpoint(checkpointPath), existsSync(logPath) ? readFileSync(logPath, 'utf8') : '').catch(() => {});
+  if (db && !result.skipped) await mirrorState(db, loadCheckpoint(checkpointPath), existsSync(logPath) ? readFileSync(logPath, 'utf8') : '', process.env.DB_STATE_ID || 'nightledger').catch(() => {});
   if (cycle >= maxCycles) {
     const report = morningReport({ checkpointPath, logPath });
     writeFileSync(process.env.REPORT_PATH || '/data/morning-report.json', JSON.stringify(report, null, 2));

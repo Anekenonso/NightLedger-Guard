@@ -41,6 +41,16 @@ export function createServer(options = {}) {
       const url = new URL(req.url || "/", "http://localhost");
       const path = url.pathname;
 
+      if (path === "/run-log") {
+        try {
+          const { openDb, restoreState } = await import("../runner/db.js");
+          const db = await openDb(process.env.DATABASE_URL);
+          const saved = db ? await restoreState(db, process.env.DB_STATE_ID || "nightledger") : null;
+          res.writeHead(saved ? 200 : 404, { "content-type": "text/plain" });
+          res.end(saved ? saved.log : "no run log yet");
+        } catch { res.writeHead(500, { "content-type": "text/plain" }); res.end("run log unavailable"); }
+        return;
+      }
       if (path === "/health") {
         if (req.method !== "GET") {
           return sendJson(res, 405, { ok: false, error: "method not allowed" });
