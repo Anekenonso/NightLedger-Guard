@@ -146,3 +146,7 @@ Milestones are committed separately so progress can be tracked and rolled back s
 ## Milestone 20 — Resume after process death (2026-12-20)
 - PR #18 merged. Runner process died silently after cycle 2 (host restart suspected, cause unverified); watchdog found it at 15:40 WAT.
 - Boot now resumes cycle count from checkpoint file; resumed at cycle 3, Stripe succeeded, no double-apply. Gap disclosed in log timestamps.
+
+## Milestone 21 — Groq on Northflank (2026-12-20)
+- Austin saved GROQ_API_KEY in Northflank runner environment (verified by name only).
+- Omega step backend/model now env-driven; boot wrapper installs Tirion and writes Groq OpenAI-compatible profile. Fresh continuous Northflank run planned with one planned pull-the-plug restart.
