@@ -47,3 +47,12 @@ Milestones are committed separately so progress can be tracked and rolled back s
 - Nonso review fixes after the rate limit, disclosed here: deep-copy account state so tests cannot leak balances; check refund limit before moving money so a rejected refund cannot mutate balances; apply the per-payment cap to refund magnitude; record balanced journal entries.
 - Checks: `npm test` — 11 tests pass, 0 fail.
 - Unverified: Stripe test-mode integration, Omega durable loop, Northflank deployment, SonarQube gate.
+
+## Milestone 5 — Payments HTTP server (Northflank unblock)
+
+- Northflank verified live on 2026-12-20: project `default`, service `nightledger-payment`, public HTTP port `payment` on internal port 8080, build status SUCCESS, deployment stuck IN_PROGRESS/DEPLOYING because the repository had no HTTP server or start script.
+- Added `src/payments/server.js`: plain Node ESM, no new dependencies, does not load Omega, listens on `process.env.PORT || 8080` on `0.0.0.0`. `GET /health` returns JSON ok/service/timestamp. `GET /` returns honest status naming the NightLedger Guard payments service and stating Stripe test mode is not yet connected. `POST /webhooks/stripe` reads the raw body with a 256 KB cap and returns 501 not configured yet; no signature verification is claimed and no body is logged. JSON 404/405 handling, no stack traces.
+- Added `start` script (`node src/payments/server.js`) so the Heroku buildpack on Northflank can run the service. Test and check scripts unchanged.
+- Authorship disclosure: Tirion hit the Copilot HTTP 429 rate limit during Milestone 4 with retry quoted at about 4h 54m from around 10:06 WAT on 2026-12-20, so this small unblock milestone was written by Nonso (Muse) and is disclosed as such. Tirion remains the main build tool for subsequent code changes and fix dispatch when quota returns.
+- Checks: `npm test` — 16 tests pass, 0 fail (11 ledger, 5 server). Local start smoke on a test port with `/health` verified. Secret-pattern scan over changed files clean.
+- Unverified: Northflank deployment health after merge (CI redeploy), Stripe test-mode webhook signature verification, Omega durable loop, SonarQube gate.
