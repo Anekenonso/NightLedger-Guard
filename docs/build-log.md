@@ -109,3 +109,7 @@ Milestones are committed separately so progress can be tracked and rolled back s
 - Authorship disclosed: Nonso-authored while Tirion Copilot quota recovers.
 - Checks: `npm test` 43 pass, 0 fail (4 new runner tests).
 - Unverified: Service 2 deployment, persistent state across Northflank restart, live Omega/Tirion steps in the loop, six-hour run.
+
+## Milestone 12 — Runner process fix (2026-12-20)
+- Audit found runner deployment stuck IN_PROGRESS: container logs showed `Attempt to start command failed: No such file or directory` for custom process `npm run runner` (npm not on the buildpack runtime path).
+- Added `Procfile` with `web` and `runner` process types; runner service custom process set to the `runner` process type.
