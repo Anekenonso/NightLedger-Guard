@@ -4,7 +4,7 @@ An overnight watchdog for your payment code. It replays tricky Stripe test scena
 
 ## Status
 
-Build in progress for Night Shift. The six-hour unattended proof run has not happened yet, and no production or real-money claim is made. Stripe is used in **test mode only**.
+Built for Night Shift. Payments service and overnight runner are live on Northflank with PostgreSQL state. The six-hour unattended proof run is scheduled for the night of 20 December 2026; until its log lands in `runs/`, treat that run as planned, not proven. No production or real-money claim is made. Stripe is used in **test mode only**.
 
 ## How it works
 
@@ -20,7 +20,7 @@ Build in progress for Night Shift. The six-hour unattended proof run has not hap
 - **Omega** — durable overnight agent runtime: scheduling, checkpoints, budget ledger and approval queue.
 - **SonarQube Cloud** — quality gate on `main` and arbiter for fix proposals.
 - **Stripe test mode** — external gateway for PaymentIntents, refunds, signed webhooks and dashboard-checkable event ids.
-- **Northflank Sandbox** — planned always-on container host: payments/webhook service, Omega/Tirion worker service, and one database/persistent volume for state.
+- **Northflank Sandbox** — always-on container host: payments/webhook service, overnight runner service, and one PostgreSQL database mirroring checkpoint and run log.
 
 Other AI assistance disclosure: Nonso (Muse) is assisting Austin as senior software engineer/product manager for planning, review, testing and documentation. Tirion remains the main build tool for code changes, and this disclosure will be kept current as the build proceeds.
 
@@ -33,7 +33,7 @@ Other AI assistance disclosure: Nonso (Muse) is assisting Austin as senior softw
 - Stripe test-mode object/event ids in the log and report for dashboard cross-check.
 - Demo video showing Tirion, agents running, pull-the-plug and the morning report.
 
-These proof artefacts will be linked here as they are produced. Until then, treat them as planned, not proven.
+SonarQube gate is passing on `main`. Run log, morning report and demo video will be linked here as they are produced; until then, treat those as planned, not proven.
 
 ## Development
 

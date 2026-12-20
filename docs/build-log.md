@@ -129,3 +129,6 @@ Milestones are committed separately so progress can be tracked and rolled back s
 ## Milestone 16 — Tirion dispatch (2026-12-20)
 - Step 4 crossed out: PR #14 merged.
 - Tirion headless proven live with fail-on-ask (session sess_6ee2b361c14579fb). Runner dispatches Tirion every 12th cycle for a fix proposal note; session id stamped into log; nothing merges overnight.
+
+## Milestone 17 — README sweep (2026-12-20)
+- Step 5 crossed out: PR #15 merged. README now matches reality: services live, database wired, six-hour run still labelled planned until its log lands.
