@@ -2,7 +2,8 @@
 export HOME=${HOME:-/tmp}
 mkdir -p "$HOME/.tirion/config" /tmp/tirion-bin
 if [ ! -x /tmp/tirion-bin/tirion ]; then
-curl -fsSL https://raw.githubusercontent.com/tirioncode/tirion/main/install.sh -o /tmp/tirion-install.sh && yes | TIRION_INSTALL_DIR=/tmp/tirion-bin sh /tmp/tirion-install.sh --no-app --no-shell-update || true
+curl -fsSL https://github.com/tirioncode/tirion/releases/latest/download/tirion-x86_64-unknown-linux-musl.tar.gz -o /tmp/tirion.tar.gz && tar --no-same-owner -xzf /tmp/tirion.tar.gz -C /tmp/tirion-bin tirion && rm -f /tmp/tirion.tar.gz || true
+find /tmp/tirion-bin -name tirion -type f -exec chmod +x {} \; -exec cp {} /tmp/tirion-bin/tirion \; 2>/dev/null || true
 fi
 cat > "$HOME/.tirion/config/user-settings.toml" <<'TOML'
 [provider_profiles.groq]
