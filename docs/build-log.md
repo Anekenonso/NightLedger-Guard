@@ -86,3 +86,11 @@ Milestones are committed separately so progress can be tracked and rolled back s
 - SonarQube main-branch quality gate verified OK on 2026-12-20 after Austin's workflow-args fix; coverage 84.5%, all ratings A.
 - Next: Tirion implements the seeded replay engine and per-attack tests in a small bounded task after Copilot quota recovery (~15:00 WAT 2026-12-20). Coverage must stay at or above the gate threshold.
 - Unverified: replay engine, Stripe test-mode integration, Omega durable loop, Northflank Service 2 and database.
+
+## Milestone 9 — Stripe sandbox and webhook verification
+
+- Nigeria cannot open a standard Stripe account (Stripe routes Nigeria to Paystack), so the external test-mode proof uses a Stripe claimable sandbox created via the Stripe CLI with Austin's approval on 2026-12-20. Sandbox expires 2026-12-27. Test keys live only in a gitignored local `.env` and, next, Northflank secrets. No live keys anywhere.
+- Added `src/payments/stripe-webhook.js`: Stripe-Signature verification (HMAC-SHA256 over `t.rawBody`, 300s tolerance, constant-time compare). Server verifies when `STRIPE_WEBHOOK_SECRET` is set, returns 501 honestly when not configured, 400 on bad signature, 200 with event id/type on success. No body or secret logging.
+- Authorship disclosed: Nonso-authored while Tirion Copilot quota recovers; Tirion remains main build tool for the replay engine next.
+- Checks: `npm test` 22 pass, 0 fail (6 new webhook tests). Coverage script runs clean.
+- Unverified: signed webhook from real Stripe sandbox reaching the Northflank service (needs webhook endpoint + secret in Northflank), Omega durable loop, Northflank Service 2 and database.

@@ -1,5 +1,6 @@
 import { createServer as createHttpServer } from "node:http";
 import { pathToFileURL } from "node:url";
+import { verifyStripeSignature } from "./stripe-webhook.js";
 
 const SERVICE = "nightledger-payments";
 const MAX_WEBHOOK_BYTES = 256 * 1024;
@@ -32,7 +33,9 @@ function readRawBody(req, limit) {
   });
 }
 
-export function createServer() {
+export function createServer(options = {}) {
+  const webhookSecret =
+    options.webhookSecret ?? process.env.STRIPE_WEBHOOK_SECRET ?? "";
   return createHttpServer(async (req, res) => {
     try {
       const url = new URL(req.url || "/", "http://localhost");
@@ -58,7 +61,7 @@ export function createServer() {
           service: SERVICE,
           name: "NightLedger Guard payments service",
           status: "running",
-          stripe: "test mode not yet connected",
+          stripe: webhookSecret ? "test mode webhook configured" : "test mode not yet connected",
         });
       }
 
@@ -66,12 +69,32 @@ export function createServer() {
         if (req.method !== "POST") {
           return sendJson(res, 405, { ok: false, error: "method not allowed" });
         }
-        // Read and discard the raw body. Signature verification is not
-        // configured yet, so nothing here is trusted or processed.
-        await readRawBody(req, MAX_WEBHOOK_BYTES);
-        return sendJson(res, 501, {
-          ok: false,
-          error: "stripe webhook not configured yet",
+        const rawBody = await readRawBody(req, MAX_WEBHOOK_BYTES);
+        if (!webhookSecret) {
+          return sendJson(res, 501, {
+            ok: false,
+            error: "stripe webhook not configured yet",
+          });
+        }
+        const verdict = verifyStripeSignature(
+          rawBody,
+          req.headers["stripe-signature"],
+          webhookSecret,
+        );
+        if (!verdict.ok) {
+          return sendJson(res, 400, { ok: false, error: verdict.reason });
+        }
+        let event;
+        try {
+          event = JSON.parse(rawBody.toString("utf8"));
+        } catch {
+          return sendJson(res, 400, { ok: false, error: "invalid json" });
+        }
+        return sendJson(res, 200, {
+          ok: true,
+          received: true,
+          eventId: typeof event.id === "string" ? event.id : null,
+          eventType: typeof event.type === "string" ? event.type : null,
         });
       }
 
