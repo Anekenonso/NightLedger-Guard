@@ -1,0 +1,18 @@
+{
+  "description": "An overnight watchdog for your payment code. It replays tricky Stripe test scenarios while you sleep, blocks anything that breaks the rules, and leaves clear fixes for you to approve later.",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "license": "MIT",
+  "name": "nightledger-guard",
+  "private": true,
+  "scripts": {
+    "check": "node --version && omega --version"
+  },
+  "type": "module",
+  "version": "0.1.0",
+  "dependencies": {
+    "@future-agi/omega": "1.8.1",
+    "@future-agi/omega-core": "1.8.1"
+  }
+}
