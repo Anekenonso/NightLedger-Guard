@@ -27,3 +27,14 @@ Milestones are committed separately so progress can be tracked and rolled back s
 - Keyless Omega echo turn succeeded offline: input `hello nightledger`, output `Echo: hello nightledger`, with run and trace ids returned.
 - Unverified: real-model Tirion headless JSON turn, real-model Omega agent, Vortex/SonarQube, Stripe webhook, Northflank deployment.
 - Next human gate: Austin confirms which model provider/subscription to connect, with a hard spend cap. Keys never go in chat or in this repository.
+
+## Milestone 3 — GitHub Copilot connected to Tirion and Omega
+
+- Austin has no Claude or ChatGPT access for this build, so GitHub Copilot is the model route. Copilot Free has limited monthly usage and auto model selection only; allowance burn must be watched.
+- Tirion `github-copilot` OAuth profile connected after Austin's device authorisation. Account default model: `gpt-4.1`.
+- Tirion headless proof passed with `--prompt-permission-mode fail-on-ask` and JSON result format: reply `NightLedger Tirion ready`, 9,481 input tokens and 6 output tokens. The input-token overhead is recorded because it affects Copilot allowance planning.
+- Omega `github-copilot` OAuth connected after Austin's device authorisation. `omega doctor --json`: ok, 11 checks pass, 1 warning (local shell sandbox limitation).
+- Omega real-model chat proof passed in lean, preaction-deny mode: reply `NightLedger Omega ready.`, 2,363 prompt tokens and 6 completion tokens, no tool calls.
+- Important route limit found: `omega agents run --model github-copilot:...` has no Copilot route in Omega 1.8.1. The working Omega Copilot path is `omega chat --backend github-copilot`; the overnight design must use a supported Omega workflow/chat path or a fallback provider for agent-spec runs.
+- Unverified: Copilot allowance sufficiency for the full build plus six-hour run, Northflank unattended OAuth portability, Stripe webhook, SonarQube/Vortex, Northflank deployment.
+- Next milestone: payments ledger and deterministic invariant engine, built through Tirion in small commits.
