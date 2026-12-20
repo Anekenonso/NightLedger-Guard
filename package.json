@@ -7,6 +7,7 @@
   "name": "nightledger-guard",
   "private": true,
   "scripts": {
+    "start": "node src/payments/server.js",
     "test": "node --test",
     "check": "node --version && omega --version && npm test"
   },
