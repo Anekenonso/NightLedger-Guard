@@ -11,7 +11,7 @@ export function tirionStep(queueLength, execFn = execFile, bin = process.env.TIR
         if (!line) return resolve({ tirionStatus: err ? 'failed' : 'unparseable', tirionSession: null });
         try {
           const data = JSON.parse(line);
-          resolve({ tirionStatus: data.outcome?.status || 'ran', tirionSession: data.session_id || null, tirionNote: String(data.final_text || '').slice(0, 280) });
+          resolve({ tirionStatus: data.outcome?.status || 'ran', tirionSession: data.session_id || null, tirionNote: String(data.final_text || data.error || '').slice(0, 280) });
         } catch { resolve({ tirionStatus: 'unparseable', tirionSession: null }); }
       });
   });
