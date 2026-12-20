@@ -125,3 +125,7 @@ Milestones are committed separately so progress can be tracked and rolled back s
 ## Milestone 15 — Live Omega step (2026-12-20)
 - Step 3 crossed out: PR #13 merged.
 - Omega chat proven live again (run_97df5ae2, Copilot quota recovered). Runner runs one budgeted Omega explanation turn every 6th cycle, stamps omegaStatus/omegaRunId into the log; failure logged, cycle continues.
+
+## Milestone 16 — Tirion dispatch (2026-12-20)
+- Step 4 crossed out: PR #14 merged.
+- Tirion headless proven live with fail-on-ask (session sess_6ee2b361c14579fb). Runner dispatches Tirion every 12th cycle for a fix proposal note; session id stamped into log; nothing merges overnight.

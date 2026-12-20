@@ -6,6 +6,7 @@ import { loadCheckpoint } from './runner.js';
 import { runCycle, morningReport } from './runner.js';
 import { stripeProof } from '../replay/stripe-proof.js';
 import { omegaStep } from './omega-step.js';
+import { tirionStep } from './tirion-step.js';
 
 const checkpointPath = process.env.CHECKPOINT_PATH || '/data/checkpoint.json';
 const logPath = process.env.LOG_PATH || '/data/run-log.jsonl';
@@ -23,9 +24,10 @@ async function boot() {
 }
 async function tick() {
   cycle += 1;
+  const tirion = cycle % 12 === 1 ? await tirionStep(loadCheckpoint(checkpointPath).approvalQueue.length) : { tirionStatus: 'skipped (budget: every 12th cycle)' };
   const stripe = await stripeProof(process.env.STRIPE_SECRET_KEY, `cycle-${cycle}`);
   const omega = cycle % 6 === 1 ? await omegaStep({ cycle }) : { omegaStatus: 'skipped (budget: every 6th cycle)' };
-  const result = runCycle({ checkpointPath, logPath, cycleId: `cycle-${cycle}`, stripe: { ...stripe, ...omega } });
+  const result = runCycle({ checkpointPath, logPath, cycleId: `cycle-${cycle}`, stripe: { ...stripe, ...omega, ...tirion } });
   if (db && !result.skipped) await mirrorState(db, loadCheckpoint(checkpointPath), existsSync(logPath) ? readFileSync(logPath, 'utf8') : '').catch(() => {});
   if (cycle >= maxCycles) {
     const report = morningReport({ checkpointPath, logPath });
