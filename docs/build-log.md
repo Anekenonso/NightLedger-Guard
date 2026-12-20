@@ -79,3 +79,10 @@ Milestones are committed separately so progress can be tracked and rolled back s
 - Austin merged PR #5 on 2026-12-20 (main `1a939585ea971e178f2c3828eda7f46830ec73f60aeac0866a13434ae2c1e2e0`). The main-branch scan then failed in the scanner Git step: JGit DirCache `CorruptObjectException: name contains byte 0x00`, exit code 3, no main analysis landed. Cause confirmed: SHA-256 repository vs JGit SHA-1 assumption, matching a SonarSource community report dated 2026-12-15; documented workaround is disabling SCM collection.
 - Fix: `sonar.scm.disabled=true` and `sonar.scm.exclusions.disabled=true` in `sonar-project.properties`, documented in `docs/sonarqube.md`. Gate unchanged.
 - Unverified: main-branch gate result after this fix, Vortex availability, Stripe test-mode webhook, Omega durable loop.
+
+## Milestone 8 — Attack catalogue specification
+
+- Added `docs/attacks.md`: 14 named attacks with expected verdicts, seeded replay design, log format, and honest status (attacks 8, 12, 13, 14 need new code).
+- SonarQube main-branch quality gate verified OK on 2026-12-20 after Austin's workflow-args fix; coverage 84.5%, all ratings A.
+- Next: Tirion implements the seeded replay engine and per-attack tests in a small bounded task after Copilot quota recovery (~15:00 WAT 2026-12-20). Coverage must stay at or above the gate threshold.
+- Unverified: replay engine, Stripe test-mode integration, Omega durable loop, Northflank Service 2 and database.
