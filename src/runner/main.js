@@ -10,9 +10,10 @@ let cycle = 0;
 function tick() {
   cycle += 1;
   const result = runCycle({ checkpointPath, logPath, cycleId: `cycle-${cycle}` });
-  console.log(JSON.stringify({ ts: new Date().toISOString(), ...result }));
+  console.log(`cycle ${cycle} done skipped=${result.skipped} events=${result.summary?.events ?? 0}`);
   if (cycle >= maxCycles) {
-    console.log(JSON.stringify({ morningReport: morningReport({ checkpointPath, logPath }) }));
+    const report = morningReport({ checkpointPath, logPath });
+    console.log(`morning report cycles=${report.cycles} events=${report.events} queued=${report.approvalQueue.length}`);
     return;
   }
   setTimeout(tick, intervalMs);
