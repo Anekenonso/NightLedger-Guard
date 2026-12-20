@@ -132,3 +132,9 @@ Milestones are committed separately so progress can be tracked and rolled back s
 
 ## Milestone 17 — README sweep (2026-12-20)
 - Step 5 crossed out: PR #15 merged. README now matches reality: services live, database wired, six-hour run still labelled planned until its log lands.
+
+## Milestone 18 — Dry run rehearsal (2026-12-20)
+- Step 6 crossed out: PR #16 merged.
+- Pull-the-plug: runner restarted on Northflank, new container up, payments health ok.
+- Local dry run 2 cycles: Omega ran (run_5481e84b), Tirion completed (sess_aecf1ccf), 44 events, report reconciles.
+- Dry run caught Stripe proof HTTP 400; fixed payment method params, verified succeeded PaymentIntent.
