@@ -142,3 +142,7 @@ Milestones are committed separately so progress can be tracked and rolled back s
 ## Milestone 19 — Six-hour run started (2026-12-20 15:09 WAT)
 - Step 7 crossed out: PR #17 merged. Run started early at Austin's call, 37 cycles x 10 minutes.
 - First start caught Stripe idempotency-key reuse across runs (HTTP 400); key now run-scoped, restarted clean before cycle 2. Cycle 1: Stripe succeeded, Omega ran, Tirion completed.
+
+## Milestone 20 — Resume after process death (2026-12-20)
+- PR #18 merged. Runner process died silently after cycle 2 (host restart suspected, cause unverified); watchdog found it at 15:40 WAT.
+- Boot now resumes cycle count from checkpoint file; resumed at cycle 3, Stripe succeeded, no double-apply. Gap disclosed in log timestamps.
