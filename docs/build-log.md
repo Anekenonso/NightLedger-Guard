@@ -56,3 +56,12 @@ Milestones are committed separately so progress can be tracked and rolled back s
 - Authorship disclosure: Tirion hit the Copilot HTTP 429 rate limit during Milestone 4 with retry quoted at about 4h 54m from around 10:06 WAT on 2026-12-20, so this small unblock milestone was written by Nonso (Muse) and is disclosed as such. Tirion remains the main build tool for subsequent code changes and fix dispatch when quota returns.
 - Checks: `npm test` — 16 tests pass, 0 fail (11 ledger, 5 server). Local start smoke on a test port with `/health` verified. Secret-pattern scan over changed files clean.
 - Unverified: Northflank deployment health after merge (CI redeploy), Stripe test-mode webhook signature verification, Omega durable loop, SonarQube gate.
+
+## Milestone 6 — SonarQube project created, analysis retrigger
+
+- Northflank deployment verified after Austin merged PR #3 on 2026-12-20: build SUCCESS, deployment COMPLETED, deployed SHA `69e31ce1e1bd149c515a97f47e7d217e2de3c2a252d7b627438b1f2540eb37f3`, and the public `/health` endpoint returned `ok: true`.
+- Austin created the SonarQube Cloud organisation on the free plan during the hackathon (2026-12-20), installed the GitHub app only on `Anekenonso/NightLedger-Guard`, imported only this repository, left automatic import of new repositories off, and started analysis of the one project.
+- First analysis failed: SonarQube reported a communication error with the code repository, described it as often temporary, and asked for a committed code change to trigger a new analysis.
+- Added `docs/sonarqube.md` recording the setup: free plan, public repository, `main` must pass the event quality gate and the gate must not be weakened. Organisation key, project key and public project URL are still to be recorded once supplied from the dashboard; nothing is guessed and no badge is shown yet.
+- This docs-only commit is the change that retriggers analysis. No code changes, no secrets.
+- Unverified: retriggered analysis result and quality-gate status, organisation/project keys and public URL, Vortex availability, Stripe test-mode webhook, Omega durable loop.
