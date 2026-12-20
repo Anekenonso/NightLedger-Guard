@@ -117,3 +117,7 @@ Milestones are committed separately so progress can be tracked and rolled back s
 ## Milestone 13 — Database persistence (2026-12-20)
 - Step 1 crossed out: runner deployment COMPLETED after custom process set to `worker` (Procfile) via the deployment endpoint with a bare `buildpack` body.
 - Runner state mirrored to PostgreSQL `nightledger-db` after every cycle and restored on boot when local files are absent, so a container restart resumes instead of resetting. `pg` pinned exact. 44 tests pass.
+
+## Milestone 14 — Stripe proof per cycle (2026-12-20)
+- Step 2 crossed out: PR #12 merged, DATABASE_URL wired into runner runtime environment.
+- Each cycle creates one Stripe test-mode PaymentIntent (idempotency key per cycle) and stamps its id/status into every log line for dashboard cross-check.
