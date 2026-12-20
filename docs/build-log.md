@@ -65,3 +65,15 @@ Milestones are committed separately so progress can be tracked and rolled back s
 - Added `docs/sonarqube.md` recording the setup: free plan, public repository, `main` must pass the event quality gate and the gate must not be weakened. Organisation key, project key and public project URL are still to be recorded once supplied from the dashboard; nothing is guessed and no badge is shown yet.
 - This docs-only commit is the change that retriggers analysis. No code changes, no secrets.
 - Unverified: retriggered analysis result and quality-gate status, organisation/project keys and public URL, Vortex availability, Stripe test-mode webhook, Omega durable loop.
+
+## Milestone 7 — CI-based SonarQube scan
+
+- Automatic Analysis failed a second time on 2026-12-20, after PR #4 merged to `main` (head `672663b8055a86f9e7a15919187400cacaddf0bee3d4e729002cc2eff6fa7c61`), with the same repository communication error. Public API at that point: quality gate status `NONE`, zero completed analyses. Organisation key `anekenonso`, project key `Anekenonso_NightLedger-Guard`, project page https://sonarcloud.io/project/configuration?id=Anekenonso_NightLedger-Guard
+- Cause unconfirmed. The repository's SHA-256 object format is a hypothesis only, not a proven cause.
+- Added `sonar-project.properties` (project key, organisation, `src` sources, `test` tests, node_modules/.omega/docs excluded; no coverage configured or faked) and `.github/workflows/sonar.yml` (push to `main` + pull requests, checkout `fetch-depth: 0`, official `SonarSource/sonarqube-scan-action` pinned at v8.5.1, `SONAR_TOKEN` from Actions secrets, host `https://sonarcloud.io`). The quality gate is not changed or weakened.
+- Manual steps still required from Austin before this can run: disable Automatic Analysis in SonarQube Cloud project settings, generate a SonarQube token, and add it as the GitHub Actions secret `SONAR_TOKEN`. Token never goes in chat or in this repository.
+- Checks: `npm test` and YAML sanity and secret-pattern scan recorded in the pull request.
+- Austin completed the manual steps on 2026-12-20: Automatic Analysis off, token generated via the access-tokens page (current UI has no Security tab), saved as GitHub Actions secret `SONAR_TOKEN`, never in chat. The first PR check failed because it ran before the secret existed; re-running failed jobs after saving the secret made the scan succeed.
+- First CI scan result (PR #5, 2026-12-20): zero bugs, zero vulnerabilities, zero code smells, ratings all A, duplication 0.0%, hotspots reviewed 100%. Quality gate FAILED on one condition only: new-code coverage 0.0% vs 80% threshold, because no coverage report was configured.
+- Fix, gate unchanged: `npm run coverage` runs the 16 real tests with Node built-in coverage to `coverage/lcov.info` (gitignored), `sonar.javascript.lcov.reportPaths` points SonarQube at it, and the workflow runs coverage before scanning. Local measurement 2026-12-20: 203/233 lines, 54/71 branches, 84.5% combined.
+- Unverified: gate result after the coverage fix, quality-gate status on `main` after merge, Vortex availability, Stripe test-mode webhook, Omega durable loop.
