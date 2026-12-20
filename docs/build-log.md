@@ -138,3 +138,7 @@ Milestones are committed separately so progress can be tracked and rolled back s
 - Pull-the-plug: runner restarted on Northflank, new container up, payments health ok.
 - Local dry run 2 cycles: Omega ran (run_5481e84b), Tirion completed (sess_aecf1ccf), 44 events, report reconciles.
 - Dry run caught Stripe proof HTTP 400; fixed payment method params, verified succeeded PaymentIntent.
+
+## Milestone 19 — Six-hour run started (2026-12-20 15:09 WAT)
+- Step 7 crossed out: PR #17 merged. Run started early at Austin's call, 37 cycles x 10 minutes.
+- First start caught Stripe idempotency-key reuse across runs (HTTP 400); key now run-scoped, restarted clean before cycle 2. Cycle 1: Stripe succeeded, Omega ran, Tirion completed.
