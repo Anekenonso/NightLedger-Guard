@@ -94,3 +94,10 @@ Milestones are committed separately so progress can be tracked and rolled back s
 - Authorship disclosed: Nonso-authored while Tirion Copilot quota recovers; Tirion remains main build tool for the replay engine next.
 - Checks: `npm test` 22 pass, 0 fail (6 new webhook tests). Coverage script runs clean.
 - Unverified: signed webhook from real Stripe sandbox reaching the Northflank service (needs webhook endpoint + secret in Northflank), Omega durable loop, Northflank Service 2 and database.
+
+## Milestone 10 — Attack replay engine (2026-12-20)
+- Stripe proof completed: webhook endpoint enabled to the Northflank service, keys placed in Northflank secret group + runtime environment (Owner token required; Project Automation write returned 401), live service reports "test mode webhook configured". Real sandbox payment pi_3UojDw5tQMxkS96d03tJg3xc succeeded; payment_intent.succeeded evt_3UojDw5tQMxkS96d0fxgX5SL delivered with 0 pending webhooks.
+- Added `src/replay/replay.js`: all 14 catalogue attacks as seeded scenarios with expected verdicts (applied / replay_noop / blocked / flagged), timestamped log lines with deciding rule and balances before/after. Blocked and replay verdicts must prove no balance moved. Threshold splitting flagged on window total; prompt-injection metadata treated as data; budget exhaustion keeps deterministic checks running.
+- Authorship disclosed: Nonso-authored while Tirion Copilot quota recovers (retry ~15:00 WAT); Tirion dispatched next for review/fix work and remains main build tool.
+- Checks: `npm test` 39 pass, 0 fail (17 new replay tests). Coverage script runs clean.
+- Unverified: Omega durable loop, Northflank Service 2 and database, six-hour run.
