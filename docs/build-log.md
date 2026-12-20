@@ -113,3 +113,7 @@ Milestones are committed separately so progress can be tracked and rolled back s
 ## Milestone 12 — Runner process fix (2026-12-20)
 - Audit found runner deployment stuck IN_PROGRESS: container logs showed `Attempt to start command failed: No such file or directory` for custom process `npm run runner` (npm not on the buildpack runtime path).
 - Added `Procfile` with `web` and `runner` process types; runner service custom process set to the `runner` process type.
+
+## Milestone 13 — Database persistence (2026-12-20)
+- Step 1 crossed out: runner deployment COMPLETED after custom process set to `worker` (Procfile) via the deployment endpoint with a bare `buildpack` body.
+- Runner state mirrored to PostgreSQL `nightledger-db` after every cycle and restored on boot when local files are absent, so a container restart resumes instead of resetting. `pg` pinned exact. 44 tests pass.
