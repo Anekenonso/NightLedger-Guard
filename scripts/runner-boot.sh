@@ -1,5 +1,7 @@
 #!/bin/bash
-export HOME=${HOME:-/tmp}
+export HOME=/tmp/nl-home
+mkdir -p "$HOME"
+chmod 700 "$HOME"
 mkdir -p "$HOME/.tirion/config" /tmp/tirion-bin
 if [ ! -x /tmp/tirion-bin/tirion ]; then
 curl -fsSL https://github.com/tirioncode/tirion/releases/latest/download/tirion-x86_64-unknown-linux-musl.tar.gz -o /tmp/tirion.tar.gz && tar --no-same-owner -xzf /tmp/tirion.tar.gz -C /tmp/tirion-bin tirion && rm -f /tmp/tirion.tar.gz || true
