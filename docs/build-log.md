@@ -38,3 +38,12 @@ Milestones are committed separately so progress can be tracked and rolled back s
 - Important route limit found: `omega agents run --model github-copilot:...` has no Copilot route in Omega 1.8.1. The working Omega Copilot path is `omega chat --backend github-copilot`; the overnight design must use a supported Omega workflow/chat path or a fallback provider for agent-spec runs.
 - Unverified: Copilot allowance sufficiency for the full build plus six-hour run, Northflank unattended OAuth portability, Stripe webhook, SonarQube/Vortex, Northflank deployment.
 - Next milestone: payments ledger and deterministic invariant engine, built through Tirion in small commits.
+
+## Milestone 4 — Deterministic ledger and invariant engine
+
+- Tirion (GitHub Copilot, `gpt-4.1`) built the first pass: `src/money/ledger/ledger.js`, `invariants.js`, `allowlist.js`, `test/ledger.test.js`, and `package.json` test/check scripts. Plain ESM, no new dependencies.
+- Rules enforced in deterministic code: integer minor units only; zero/negative payments rejected; balanced double-entry journal postings; idempotency replay and same-key/different-payload rejection; refunds capped at captured amount; balances cannot go negative; recipient allowlist; per-payment cap; currency match.
+- Copilot rate limit hit during this milestone: Tirion stopped with HTTP 429 after 27 model steps (759,992 input tokens reported). Retry was quoted at about 4h 54m. This is a real constraint on Copilot Free as the build/overnight model route and must shape prompt size and call frequency.
+- Nonso review fixes after the rate limit, disclosed here: deep-copy account state so tests cannot leak balances; check refund limit before moving money so a rejected refund cannot mutate balances; apply the per-payment cap to refund magnitude; record balanced journal entries.
+- Checks: `npm test` — 11 tests pass, 0 fail.
+- Unverified: Stripe test-mode integration, Omega durable loop, Northflank deployment, SonarQube gate.
