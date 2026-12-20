@@ -15,3 +15,11 @@ test('restore and mirror round-trip through a client', async () => {
   assert.match(calls[1][0], /INSERT INTO run_state/);
   assert.equal(calls[1][1][2], 'a\nb\n');
 });
+test('openDb connects and creates the state table', async () => {
+  const calls = [];
+  const fake = { connect: async () => calls.push('connect'), query: async (sql) => calls.push(sql) };
+  const client = await openDb('postgres://example', () => fake);
+  assert.equal(client, fake);
+  assert.equal(calls[0], 'connect');
+  assert.match(calls[1], /CREATE TABLE IF NOT EXISTS run_state/);
+});
