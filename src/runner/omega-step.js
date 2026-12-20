@@ -5,7 +5,7 @@ import { execFile } from 'node:child_process';
 export function omegaStep(summary, execFn = execFile) {
   return new Promise((resolve) => {
     const prompt = `In one short sentence, summarise this payments guard cycle for a morning report. Verdicts: ${JSON.stringify(summary)}. Do not use tools.`;
-    execFn('npx', ['omega', 'chat', '--backend', 'github-copilot', '--model', 'gpt-4o', '--lean', '--preaction-deny', '--max-turns', '1', '--json', prompt],
+    execFn('npx', ['omega', 'chat', '--backend', process.env.OMEGA_BACKEND || 'github-copilot', '--model', process.env.OMEGA_MODEL || 'gpt-4o', '--lean', '--preaction-deny', '--max-turns', '1', '--json', prompt],
       { timeout: 120000, maxBuffer: 1048576 }, (err, stdout) => {
         if (err) return resolve({ omegaStatus: 'failed', omegaRunId: null });
         try {
