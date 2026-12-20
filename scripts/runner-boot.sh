@@ -7,9 +7,7 @@ find /tmp/tirion-bin -name tirion -type f -exec chmod +x {} \; -exec cp {} /tmp/
 fi
 cat > "$HOME/.tirion/config/user-settings.toml" <<'TOML'
 [provider_profiles.groq]
-service = "openai_compatible"
-base_url = "https://api.groq.com/openai/v1"
-authentication = { primary = { source = { env = "GROQ_API_KEY" } } }
+service = "groq"
 default_build_base_model = "openai/gpt-oss-120b"
 default_utility_base_model = "openai/gpt-oss-120b"
 [roles]
@@ -17,5 +15,6 @@ build = "profile:groq/openai/gpt-oss-120b"
 utility = "profile:groq/openai/gpt-oss-120b"
 TOML
 export TIRION_BIN=/tmp/tirion-bin/tirion
+printf %s "$GROQ_API_KEY" | /tmp/tirion-bin/tirion auth set groq >/dev/null 2>&1 || true
 export OMEGA_BACKEND=groq OMEGA_MODEL=openai/gpt-oss-120b
 exec node src/runner/main.js
