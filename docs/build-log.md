@@ -101,3 +101,11 @@ Milestones are committed separately so progress can be tracked and rolled back s
 - Authorship disclosed: Nonso-authored while Tirion Copilot quota recovers (retry ~15:00 WAT); Tirion dispatched next for review/fix work and remains main build tool.
 - Checks: `npm test` 39 pass, 0 fail (17 new replay tests). Coverage script runs clean.
 - Unverified: Omega durable loop, Northflank Service 2 and database, six-hour run.
+
+## Milestone 11 — Overnight runner core (2026-12-20)
+- Added `src/runner/runner.js`: durable checkpoint (processed cycle ids, budget ledger, approval queue), JSONL run log, morning report that reconciles with the log. Crash + resume replays a processed cycle as a no-op, never double-applies. Flagged items queue for morning approval; nothing merges overnight.
+- Added `src/runner/main.js` entrypoint for Northflank Service 2 (`npm run runner`), cycle interval/cap via env, state under `/data` (persistent volume/database next).
+- Model steps are sparse and budgeted: budget exhaustion stops model steps while deterministic replay continues, logged honestly. Omega chat is the supported Copilot path (agents run has no Copilot route in 1.8.1); wiring the live Omega step into Service 2 is next, with Tirion fix dispatch fail-on-ask.
+- Authorship disclosed: Nonso-authored while Tirion Copilot quota recovers.
+- Checks: `npm test` 43 pass, 0 fail (4 new runner tests).
+- Unverified: Service 2 deployment, persistent state across Northflank restart, live Omega/Tirion steps in the loop, six-hour run.

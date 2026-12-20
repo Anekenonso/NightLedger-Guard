@@ -10,7 +10,8 @@
     "start": "node src/payments/server.js",
     "test": "node --test",
     "check": "node --version && omega --version && npm test",
-    "coverage": "mkdir -p coverage && node --test --experimental-test-coverage --test-reporter=lcov --test-reporter-destination=coverage/lcov.info"
+    "coverage": "mkdir -p coverage && node --test --experimental-test-coverage --test-reporter=lcov --test-reporter-destination=coverage/lcov.info",
+    "runner": "node src/runner/main.js"
   },
   "type": "module",
   "version": "0.1.0",
