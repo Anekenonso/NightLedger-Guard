@@ -40,8 +40,8 @@ returned.
 
 ## Status
 
-Catalogue written 2026-12-20. Replay engine and per-attack tests are
-the next build milestone, dispatched to Tirion in a small bounded task.
-Attacks 1–7 and 9–11 map to invariants already enforced in
-`src/money/ledger/`; attacks 8, 12, 13 and 14 need new code and are
-unverified until their tests pass.
+Catalogue written 2026-12-20. Replay engine implemented 2026-12-20 in
+`src/replay/replay.js` with per-attack tests in `test/replay.test.js`
+(39 tests pass). Attacks 8, 12, 13 and 14 are covered at replay level;
+crash-resume and budget behaviour still need proof in the Omega
+durable loop and the six-hour run.
