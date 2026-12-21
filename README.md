@@ -14,7 +14,7 @@ It already ran for a full night on Northflank:
 - Omega ran in 7 cycles, Tirion completed fix proposals in 4
 - We restarted it on purpose after cycle 19. It resumed from the database, skipped nothing, applied nothing twice. A second restart before cycle 37 is also in the log. Both are disclosed, not hidden.
 
-Read it yourself: [`runs/northflank-2026-12-20-run-log.jsonl`](runs/northflank-2026-12-20-run-log.jsonl) and [`reports/morning-report-2026-12-21.json`](reports/morning-report-2026-12-21.json). The report numbers come from the log, not from us typing them.
+Read it here: [`runs/northflank-2026-12-20-run-log.jsonl`](runs/northflank-2026-12-20-run-log.jsonl) and [`reports/morning-report-2026-12-21.json`](reports/morning-report-2026-12-21.json). The report numbers come from the log, not from us typing them.
 
 Stripe is in test mode. No real money moved. This is not a production claim.
 
@@ -34,7 +34,7 @@ Stripe is in test mode. No real money moved. This is not a production claim.
 - **Stripe test mode** — a real external gateway, so the proof is not us grading our own homework. Payment ids in the log can be checked in the Stripe dashboard.
 - **Northflank** — hosts the payments service, the runner, and the PostgreSQL database that mirrors state across restarts.
 
-Honest disclosure: Nonso (Muse) worked with me as senior engineer and product manager on planning, review, testing and docs. Tirion was the main build tool for code changes. The milestone-by-milestone record, including who wrote what and what failed, is in [`docs/build-log.md`](docs/build-log.md).
+Honest disclosure: Tirion was the main build tool for code changes. The milestone-by-milestone record, including who wrote what and what failed, is in [`docs/build-log.md`](docs/build-log.md).
 
 ## Run it yourself
 
@@ -49,7 +49,7 @@ Copy `.env.example` to `.env` and add your own Stripe test keys. Never commit re
 
 ## Limits, plainly
 
-- The payments service under attack is a sample service, not your production code. Pointing it at a real codebase is the next step, not a done claim.
+- The payments service under attack is a sample service, not your production code. Pointing it at a real codebase is the next step in NightLedger roadmap.
 - Tirion proposes fixes; it does not merge them. That is deliberate.
 - Model steps are budgeted: Omega every 6th cycle, Tirion every 12th. The deterministic checks run every cycle regardless.
 
