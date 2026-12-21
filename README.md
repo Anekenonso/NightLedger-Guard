@@ -4,6 +4,8 @@ Payment code breaks in boring ways. A webhook arrives twice. A refund is bigger 
 
 NightLedger Guard runs while you sleep. Every ten minutes it replays attacks like those against a payments service, checks the money rules in plain code, and writes down what happened. In the morning you get a report: what was blocked, what needs your approval, and what fix is proposed. Nothing merges without you.
 
+![NightLedger flow](docs/media/flow.svg)
+
 ## The proof run
 
 It already ran for a full night on Northflank:
