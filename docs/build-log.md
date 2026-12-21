@@ -151,3 +151,11 @@ Milestones are committed separately so progress can be tracked and rolled back s
 - Austin saved GROQ_API_KEY in Northflank runner environment (verified by name only).
 - Omega step backend/model now env-driven; boot wrapper installs Tirion and writes Groq OpenAI-compatible profile. Fresh continuous Northflank run planned with one planned pull-the-plug restart.
 - Run state id env (DB_STATE_ID) for fresh runs; payments service /run-log exports mirrored log for judges.
+
+## Milestone 22 — Proof sweep (2026-12-21)
+- Added `docs/proof.md`: Tirion sessions per cycle, SonarQube gate
+  refused (PR #5 coverage 0.0% vs 80%; PR #12 coverage climb) then
+  passing on main (90.3%), numbers reconciled from the run log.
+- Vortex checked live: `tirion vortex status --json` reports
+  phase disabled, "Vortex is off." Recorded plainly, not claimed.
+- Secrets/numbers/disclosure sweep over tracked files before PR.
