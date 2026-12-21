@@ -18,6 +18,13 @@ It already ran for a full night on Northflank:
 
 Read it here: [`runs/northflank-2026-12-20-run-log.jsonl`](runs/northflank-2026-12-20-run-log.jsonl) and [`reports/morning-report-2026-12-21.json`](reports/morning-report-2026-12-21.json). The report numbers come from the log, not from us typing them.
 
+
+### Checked proof
+
+Tirion fix sessions, the gate refusing work before passing, and the
+honest Vortex status (off, not claimed) are in
+[`docs/proof.md`](docs/proof.md).
+
 Stripe is in test mode. No real money moved. This is not a production claim.
 
 ## How a cycle works
