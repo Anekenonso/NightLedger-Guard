@@ -6,6 +6,17 @@ NightLedger Guard runs while you sleep. Every ten minutes it replays attacks lik
 
 ![NightLedger flow](docs/media/flow.svg)
 
+**Demo:** [watch the 2:30 demo](https://youtu.be/AAwabBroQjs) — the night run, the 2:44am restart, and the morning report.
+
+## Judges start here
+
+Four clicks, nothing to set up:
+
+1. [Demo video](https://youtu.be/AAwabBroQjs) — what happened overnight, in 2:30.
+2. [Run log](runs/northflank-2026-12-20-run-log.jsonl) — every cycle, timestamped, restarts included.
+3. [Morning report](reports/morning-report-2026-12-21.json) — blocked, flagged, and proposed fixes, counted from the log.
+4. [Checked proof](docs/proof.md) — Tirion sessions, the quality gate refusing before passing, and Vortex honestly off.
+
 ## The proof run
 
 It already ran for a full night on Northflank:
@@ -37,8 +48,8 @@ Stripe is in test mode. No real money moved. This is not a production claim.
 
 ## Who does what
 
-- **Omega** (Future AGI) — the overnight runtime. Durable cycles, checkpoint, budget ledger, approval queue. Runs on Groq.
-- **Tirion** (Sonar) — main build tool for this project, and the agent that proposes fixes overnight. Runs on Gemini Flash-Lite.
+- **Omega** (Future AGI) — the overnight runtime. Durable cycles, checkpoint, budget ledger, approval queue. Runs on Groq. Without it, a crash at 3am restarts the night from zero and the approval queue is gone.
+- **Tirion** (Sonar) — main build tool for this project, and the agent that proposes fixes overnight. Runs on Gemini Flash-Lite. Without it, the morning report lists problems with no checked fix waiting for approval.
 - **SonarQube Cloud** — quality gate on `main`. It is passing, and it was not weakened to pass.
 - **Stripe test mode** — a real external gateway, so the proof is not us grading our own homework. Payment ids in the log can be checked in the Stripe dashboard.
 - **Northflank** — hosts the payments service, the runner, and the PostgreSQL database that mirrors state across restarts.
