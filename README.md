@@ -6,13 +6,11 @@ NightLedger Guard runs while you sleep. Every ten minutes it replays attacks lik
 
 ![NightLedger flow](docs/media/flow.svg)
 
-**Demo:** [watch the 2:30 demo](https://youtu.be/AAwabBroQjs) — the night run, the 2:44am restart, and the morning report.
-
 ## Judges start here
 
 Four clicks, nothing to set up:
 
-1. [Demo video](https://youtu.be/AAwabBroQjs) — what happened overnight, in 2:30.
+1. [Demo video](https://youtu.be/AAwabBroQjs) — the night run, the 2:44am restart, and the morning report.
 2. [Run log](runs/northflank-2026-12-20-run-log.jsonl) — every cycle, timestamped, restarts included.
 3. [Morning report](reports/morning-report-2026-12-21.json) — blocked, flagged, and proposed fixes, counted from the log.
 4. [Checked proof](docs/proof.md) — Tirion sessions, the quality gate refusing before passing, and Vortex honestly off.
